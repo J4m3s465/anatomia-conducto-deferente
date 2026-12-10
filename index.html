@@ -73,7 +73,7 @@
     <div>
       <div class="eyebrow">Anatomía humana · Sistema reproductor masculino</div>
       <h1>Trayecto del conducto deferente<br>y vía de eyaculación</h1>
-      <div class="sub">Recorrido desde la cola del epidídimo hasta el meato uretral externo. Shrek, Burro y Gato con Botas acompañan el trayecto como marcadores visuales de cada etapa anatómica.</div>
+      <div class="sub">Recorrido desde la cola del epidídimo, a través de la vía seminal y la uretra, hasta la salida del semen al exterior. Shrek, Burro y Gato con Botas acompañan las ocho etapas anatómicas.</div>
     </div>
     <div class="tag">ESQUEMA DIDÁCTICO · VISTA MEDIAL</div>
   </header>
@@ -83,13 +83,14 @@
       <div class="stage-top"><strong>Vista sagital esquemática del aparato reproductor masculino</strong><span class="orientation">ANTERIOR ← &nbsp; · &nbsp; → POSTERIOR</span></div>
       <svg id="anatomy" viewBox="0 0 1120 790" role="img" aria-labelledby="svgTitle svgDesc">
         <title id="svgTitle">Recorrido del conducto deferente y vía de eyaculación</title>
-        <desc id="svgDesc">Diagrama lateral simplificado con testículo, epidídimo, cordón espermático, conducto inguinal, vejiga, vesícula seminal, ampolla deferencial, conducto eyaculador, próstata y uretra hasta el exterior.</desc>
+        <desc id="svgDesc">Diagrama sagital simplificado que muestra el trayecto del conducto deferente desde la cola del epidídimo hasta el conducto eyaculador, la uretra y la salida del semen al exterior por el meato uretral externo.</desc>
         <defs>
           <linearGradient id="bgGlow" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbfdfe"/><stop offset="1" stop-color="#eef4f8"/></linearGradient>
           <linearGradient id="bladderFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dcecf6"/><stop offset="1" stop-color="#b8d3e5"/></linearGradient>
           <linearGradient id="testisFill" x1="0" x2="1"><stop offset="0" stop-color="#f6e8d0"/><stop offset="1" stop-color="#e8c99d"/></linearGradient>
           <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
-          <path id="completeRoute" d="M 310,641 C 333,609 342,575 351,538 C 365,501 400,474 440,444 C 468,423 482,399 493,365 C 535,385 565,391 612,390 C 690,389 769,392 820,405 C 844,414 857,430 856,450 C 833,480 803,490 772,496 C 747,501 731,515 720,538 C 712,553 706,572 706,591 C 706,607 706,628 706,644 C 704,661 680,672 648,677 C 612,682 580,685 545,690 C 492,697 434,706 385,709 C 354,711 332,709 306,700"/>
+          <marker id="exitArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#c94f5d"/></marker>
+          <path id="completeRoute" d="M 310,641 C 333,609 342,575 351,538 C 365,501 400,474 440,444 C 468,423 482,399 493,365 C 535,385 565,391 612,390 C 690,389 769,392 820,405 C 844,414 857,430 856,450 C 833,480 803,490 772,496 C 747,501 731,515 720,538 C 712,553 706,572 706,591 C 706,607 706,628 706,644 C 704,661 680,672 648,677 C 612,682 580,685 545,690 C 492,697 434,706 385,709 C 354,711 332,709 284,700 C 260,697 235,697 205,700"/>
         </defs>
         <rect width="1120" height="790" fill="url(#bgGlow)"/>
         <path d="M80 95 H1040" stroke="#e2eaf0" stroke-width="1" stroke-dasharray="4 8"/>
@@ -144,6 +145,15 @@
         <path d="M220 647 L247 679" class="leader"/>
         <text x="150" y="718" class="small-label">Meato uretral externo</text>
         <path d="M265 716 L284 700" class="leader"/>
+        <!-- Salida visible más allá del meato: el trayecto termina fuera del contorno corporal -->
+        <path d="M282 700 C258 697 235 697 210 700" fill="none" stroke="#c94f5d" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 7" marker-end="url(#exitArrow)"/>
+        <circle cx="195" cy="692" r="3.8" fill="#c94f5d" opacity=".9"/>
+        <circle cx="183" cy="700" r="3.2" fill="#c94f5d" opacity=".8"/>
+        <circle cx="194" cy="709" r="2.7" fill="#c94f5d" opacity=".75"/>
+        <rect x="88" y="651" width="128" height="43" rx="9" fill="#fff" stroke="#e6b8be"/>
+        <text x="99" y="669" class="tiny" fill="#9f3545">EXTERIOR</text>
+        <text x="99" y="684" class="small-label">Salida del semen</text>
+        <path d="M216 683 L207 696" class="leader"/>
 
         <!-- vejiga cuello y uretra -->
         <path d="M704 348 C705 371 702 390 697 409" stroke="#8bb8d5" stroke-width="15" fill="none" stroke-linecap="round" opacity=".65"/>
@@ -200,14 +210,15 @@
         <path d="M808 566 L730 535" class="leader"/>
 
         <!-- ruta deferente + ejaculador + uretra -->
-        <path class="route-base" d="M310 641 C333 609 342 575 351 538 C365 501 400 474 440 444 C468 423 482 399 493 365 C535 385 565 391 612 390 C690 389 769 392 820 405 C844 414 857 430 856 450 C833 480 803 490 772 496 C747 501 731 515 720 538 C712 553 706 572 706 591 C706 607 706 628 706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 306 700"/>
+        <path class="route-base" d="M310 641 C333 609 342 575 351 538 C365 501 400 474 440 444 C468 423 482 399 493 365 C535 385 565 391 612 390 C690 389 769 392 820 405 C844 414 857 430 856 450 C833 480 803 490 772 496 C747 501 731 515 720 538 C712 553 706 572 706 591 C706 607 706 628 706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 284 700 C260 697 235 697 205 700"/>
         <path id="seg1" class="route-seg active" d="M310 641 C333 609 342 575 351 538"/>
         <path id="seg2" class="route-seg" d="M351 538 C365 501 400 474 440 444 C468 423 482 399 493 365"/>
         <path id="seg3" class="route-seg" d="M493 365 C535 385 565 391 612 390 C690 389 769 392 820 405 C844 414 857 430 856 450"/>
         <path id="seg4" class="route-seg" d="M856 450 C833 480 803 490 772 496"/>
         <path id="seg5" class="route-seg" d="M772 496 C747 501 731 515 720 538"/>
         <path id="seg6" class="route-seg" d="M720 538 C712 553 706 572 706 591 C706 607 706 628 706 644"/>
-        <path id="seg7" class="route-seg" d="M706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 306 700"/>
+        <path id="seg7" class="route-seg" d="M706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 284 700"/>
+        <path id="seg8" class="route-seg" d="M284 700 C260 697 235 697 205 700"/>
         <!-- Caritas-guía animadas: recorren la vía como marcadores didácticos -->
         <defs>
           <!-- Shrek: ogro verde, orejas tubulares y rostro redondeado -->
@@ -275,6 +286,7 @@
         <g id="marker5" class="stage-dot"><circle cx="744" cy="515" r="15"/><text x="744" y="515">5</text></g>
         <g id="marker6" class="stage-dot"><circle cx="706" cy="590" r="15"/><text x="706" y="590">6</text></g>
         <g id="marker7" class="stage-dot"><circle cx="431" cy="704" r="15"/><text x="431" y="704">7</text></g>
+        <g id="marker8" class="stage-dot"><circle cx="207" cy="720" r="15"/><text x="207" y="720">8</text></g>
 
         <!-- aclaración: esquema bilateral -->
         <rect x="825" y="670" width="258" height="72" rx="12" fill="#ffffff" stroke="#dce5ed"/>
@@ -301,14 +313,15 @@
         <button class="step" data-step="3"><span class="num">4</span><span><b>Ampolla deferencial</b><small>Porción terminal dilatada, situada posterior a la vejiga.</small></span></button>
         <button class="step" data-step="4"><span class="num">5</span><span><b>Conducto eyaculador</b><small>Se forma al unirse la ampolla con el conducto de la vesícula seminal.</small></span></button>
         <button class="step" data-step="5"><span class="num">6</span><span><b>Próstata y uretra prostática</b><small>El conducto eyaculador atraviesa la próstata y desemboca en la uretra prostática.</small></span></button>
-        <button class="step" data-step="6"><span class="num">7</span><span><b>Uretra y exterior</b><small>El semen continúa por la uretra membranosa y esponjosa hasta el meato uretral externo.</small></span></button>
+        <button class="step" data-step="6"><span class="num">7</span><span><b>Uretra esponjosa y meato</b><small>El semen recorre la uretra esponjosa hasta el meato uretral externo, en el extremo del glande.</small></span></button>
+        <button class="step" data-step="7"><span class="num">8</span><span><b>Salida al exterior</b><small>El semen atraviesa el meato uretral externo y sale fuera del cuerpo.</small></span></button>
       </div>
       <div class="controls">
         <button class="ctrl" id="prev" title="Etapa anterior">← Anterior</button>
         <button class="ctrl primary" id="play">Ⅱ Pausar</button>
         <button class="ctrl" id="next" title="Etapa siguiente">Siguiente →</button>
       </div>
-      <p class="note"><b>Clave:</b> las caritas son guías visuales que recorren la vía, no representan células ni estructuras anatómicas. Durante la eyaculación, contracciones peristálticas del músculo liso del deferente impulsan los espermatozoides. Las secreciones de las vesículas seminales se incorporan al formarse el conducto eyaculador; las secreciones prostáticas se añaden a la uretra.</p>
+      <p class="note"><b>Clave:</b> las caritas son guías visuales que recorren la vía, no representan células ni estructuras anatómicas. La secuencia continúa más allá del meato uretral externo para mostrar la salida del semen al exterior. Durante la eyaculación, las contracciones del deferente y de los músculos perineales participan en la emisión y expulsión.</p>
     </aside>
   </main>
   <div class="footer"><span>Esquema educativo simplificado; las proporciones y relaciones espaciales no están a escala.</span><span>Uso académico · Anatomía macroscópica</span></div>
@@ -322,12 +335,13 @@
     {title:'4. Ampolla deferencial', text:'En su segmento terminal, posterior a la vejiga, el conducto se ensancha y forma la ampolla del conducto deferente.'},
     {title:'5. Formación del conducto eyaculador', text:'La ampolla deferencial se une al conducto de la vesícula seminal. La unión de ambos forma el conducto eyaculador; la vesícula seminal aporta parte del líquido seminal.'},
     {title:'6. Próstata y uretra prostática', text:'El conducto eyaculador atraviesa el parénquima prostático y se abre en la uretra prostática, a nivel del colículo seminal.'},
-    {title:'7. Uretra y exterior', text:'Desde la uretra prostática, el semen pasa por la uretra membranosa y luego por la uretra esponjosa (peniana), hasta salir por el meato uretral externo.'}
+    {title:'7. Uretra esponjosa y meato uretral externo', text:'Desde la uretra prostática, el semen pasa por la uretra membranosa y continúa por la uretra esponjosa (peniana) hasta alcanzar el meato uretral externo, situado en el extremo del glande.'},
+    {title:'8. Salida al exterior', text:'Al atravesar el meato uretral externo, el semen es expulsado al exterior. Esta etapa final representa la fase de expulsión de la eyaculación; las caritas avanzan más allá del contorno corporal para hacer visible la salida.'}
   ];
   const svg = document.getElementById('anatomy');
   const stepButtons = [...document.querySelectorAll('.step')];
-  const segments = [...Array(7)].map((_,i)=>document.getElementById('seg'+(i+1)));
-  const markers = [...Array(7)].map((_,i)=>document.getElementById('marker'+(i+1)));
+  const segments = [...Array(8)].map((_,i)=>document.getElementById('seg'+(i+1)));
+  const markers = [...Array(8)].map((_,i)=>document.getElementById('marker'+(i+1)));
   const title = document.getElementById('stepTitle');
   const text = document.getElementById('stepText');
   const playButton = document.getElementById('play');
