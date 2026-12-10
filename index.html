@@ -86,8 +86,13 @@
         <desc id="svgDesc">Diagrama sagital simplificado que muestra el trayecto del conducto deferente desde la cola del epidídimo hasta el conducto eyaculador, la uretra y la salida del semen al exterior por el meato uretral externo.</desc>
         <defs>
           <linearGradient id="bgGlow" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbfdfe"/><stop offset="1" stop-color="#eef4f8"/></linearGradient>
-          <linearGradient id="bladderFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dcecf6"/><stop offset="1" stop-color="#b8d3e5"/></linearGradient>
-          <linearGradient id="testisFill" x1="0" x2="1"><stop offset="0" stop-color="#f6e8d0"/><stop offset="1" stop-color="#e8c99d"/></linearGradient>
+          <linearGradient id="bladderFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4dfdc"/><stop offset=".55" stop-color="#e5b9b4"/><stop offset="1" stop-color="#cb918e"/></linearGradient>
+          <linearGradient id="testisFill" x1="0" x2="1"><stop offset="0" stop-color="#f8e7d3"/><stop offset=".55" stop-color="#edcfad"/><stop offset="1" stop-color="#d9aa7e"/></linearGradient>
+          <linearGradient id="fleshFill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f8e8df"/><stop offset="1" stop-color="#e7c8bb"/></linearGradient>
+          <linearGradient id="boneFill" x1="0" x2="1"><stop offset="0" stop-color="#f6edda"/><stop offset=".5" stop-color="#e4d3b5"/><stop offset="1" stop-color="#cdbb9d"/></linearGradient>
+          <linearGradient id="prostateFill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5d9c9"/><stop offset=".55" stop-color="#dda995"/><stop offset="1" stop-color="#bf7f70"/></linearGradient>
+          <linearGradient id="penileFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3cfc4"/><stop offset=".55" stop-color="#dfa89d"/><stop offset="1" stop-color="#c9857e"/></linearGradient>
+          <radialGradient id="testisCore"><stop offset="0" stop-color="#faeedc"/><stop offset="1" stop-color="#e7c59e"/></radialGradient>
           <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
           <marker id="exitArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#c94f5d"/></marker>
           <path id="completeRoute" d="M 310,641 C 333,609 342,575 351,538 C 365,501 400,474 440,444 C 468,423 482,399 493,365 C 535,385 565,391 612,390 C 690,389 769,392 820,405 C 844,414 857,430 856,450 C 833,480 803,490 772,496 C 747,501 731,515 720,538 C 712,553 706,572 706,591 C 706,607 706,628 706,644 C 704,661 680,672 648,677 C 612,682 580,685 545,690 C 492,697 434,706 385,709 C 354,711 332,709 284,700 C 260,697 235,697 205,700"/>
@@ -97,11 +102,28 @@
         <text x="86" y="75" class="tiny">REGIÓN PÉLVICA</text>
         <text x="85" y="760" class="tiny">REGIÓN ESCROTAL Y GENITAL EXTERNA</text>
 
-        <!-- contorno pélvico / pared abdominal simplificada -->
+        <!-- Marco anatómico: pared abdominal, pelvis ósea y suelo pélvico en corte sagital -->
+        <path d="M370 126 C345 194 345 274 367 338 C384 387 405 429 407 474 C408 525 382 566 350 611"
+              fill="none" stroke="url(#fleshFill)" stroke-width="34" stroke-linecap="round" opacity=".62"/>
+        <path d="M370 126 C345 194 345 274 367 338 C384 387 405 429 407 474"
+              fill="none" stroke="#c99587" stroke-width="2.5" opacity=".55"/>
+        <path d="M432 350 C416 391 426 432 454 464 C480 493 516 512 558 527"
+              fill="none" stroke="url(#boneFill)" stroke-width="30" stroke-linecap="round" opacity=".88"/>
+        <path d="M432 350 C416 391 426 432 454 464 C480 493 516 512 558 527"
+              fill="none" stroke="#b8a486" stroke-width="2.2" opacity=".65"/>
+        <path d="M968 314 C941 349 929 386 936 425 C944 469 930 511 900 544"
+              fill="none" stroke="url(#boneFill)" stroke-width="28" stroke-linecap="round" opacity=".83"/>
+        <path d="M968 314 C941 349 929 386 936 425 C944 469 930 511 900 544"
+              fill="none" stroke="#b8a486" stroke-width="2" opacity=".55"/>
+        <path d="M492 540 C558 566 641 575 722 573 C797 570 858 559 908 536"
+              fill="none" stroke="#bd8d82" stroke-width="18" stroke-linecap="round" opacity=".28"/>
+        <path d="M492 540 C558 566 641 575 722 573 C797 570 858 559 908 536"
+              fill="none" stroke="#a97870" stroke-width="2" opacity=".36"/>
         <path d="M412 150 C370 205 374 280 395 337 C410 376 421 425 429 470" class="soft-outline" stroke-dasharray="6 7"/>
         <path d="M445 155 C425 212 432 268 452 316" stroke="#b8c7d2" stroke-width="15" opacity=".18" fill="none" stroke-linecap="round"/>
         <path d="M410 453 C388 501 380 551 380 608" stroke="#9ab0bf" stroke-width="17" opacity=".13" fill="none" stroke-linecap="round"/>
-        <path d="M390 405 C426 388 465 384 508 391" stroke="#b6c4cf" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+        <text x="425" y="327" class="tiny">PUBIS</text>
+        <text x="927" y="306" class="tiny">SACRO</text>
 
         <!-- recto posterior -->
         <path d="M1010 235 C1037 286 1033 354 1025 416 C1018 484 1028 554 1004 623 C994 652 979 674 957 691" fill="#f0e4e2" stroke="#c9b2ad" stroke-width="3" opacity=".8"/>
@@ -110,8 +132,13 @@
 
         <!-- vejiga -->
         <path d="M615 174 C645 145 714 143 771 165 C822 184 844 220 837 266 C831 313 796 348 740 355 C675 362 617 336 595 294 C576 257 585 207 615 174Z" fill="url(#bladderFill)" stroke="#7faac5" stroke-width="4"/>
-        <path d="M628 194 C661 171 714 171 760 188" stroke="#fff" stroke-width="8" fill="none" opacity=".55" stroke-linecap="round"/>
+        <path d="M628 194 C661 171 714 171 760 188" stroke="#fff7f4" stroke-width="8" fill="none" opacity=".62" stroke-linecap="round"/>
+        <path d="M620 224 C646 211 652 236 672 225 C691 214 701 245 721 231 C744 215 759 241 783 229"
+              stroke="#b97d7c" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>
+        <path d="M614 269 C640 255 655 282 677 267 C699 252 714 280 736 266 C757 253 774 278 801 264"
+              stroke="#b97d7c" stroke-width="3" fill="none" opacity=".3" stroke-linecap="round"/>
         <path d="M690 355 C691 374 694 390 695 405" stroke="#7faac5" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M669 337 Q695 356 723 337" fill="none" stroke="#b67877" stroke-width="3" opacity=".5"/>
         <text x="701" y="241" text-anchor="middle" class="anatomy-label">Vejiga urinaria</text>
         <path d="M840 207 C871 191 882 173 893 151" stroke="#8bb8d5" stroke-width="8" fill="none" stroke-linecap="round"/>
         <path d="M839 207 C871 191 882 173 893 151" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
@@ -119,8 +146,12 @@
         <path d="M898 151 L885 177" class="leader"/>
 
         <!-- vesícula seminal y conducto -->
-        <path d="M880 336 C906 320 926 335 918 353 C940 358 943 378 923 389 C942 403 927 421 904 416 C902 439 880 443 871 421 C851 429 837 410 853 394 C834 379 845 357 864 358 C858 344 867 337 880 336Z" fill="var(--purple-fill)" stroke="#967eae" stroke-width="3"/>
-        <path d="M876 351 C892 363 885 375 905 384 M862 382 C884 385 881 404 899 411" stroke="#b2a0c5" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M864 345 C876 330 894 337 892 352 C911 339 926 353 916 369 C937 374 935 394 916 398 C925 417 905 430 889 414 C875 432 855 420 861 402 C841 402 837 384 853 373 C842 358 850 346 864 345Z"
+              fill="#e5d7ed" stroke="#967eae" stroke-width="3.2"/>
+        <path d="M860 357 C877 348 883 365 869 374 C855 384 867 395 882 387 C900 378 909 392 895 404 C885 413 897 419 907 410"
+              stroke="#ac96bf" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M866 347 C875 341 884 345 887 354 M905 350 Q917 353 915 365 M854 377 Q849 388 860 394"
+              stroke="#f9f3fc" stroke-width="3" fill="none" opacity=".9" stroke-linecap="round"/>
         <text x="925" y="340" class="small-label">Vesícula seminal</text>
         <path d="M921 345 L910 356" class="leader"/>
         <path d="M886 420 C862 438 835 461 804 479" fill="none" stroke="#967eae" stroke-width="5" stroke-linecap="round"/>
@@ -128,8 +159,12 @@
         <path d="M937 440 L886 429" class="leader"/>
 
         <!-- próstata -->
-        <path d="M639 407 C656 385 693 380 727 391 C761 403 782 435 778 473 C774 515 748 548 712 552 C675 554 641 530 629 497 C618 466 620 429 639 407Z" fill="#f3dfd1" stroke="#c78b72" stroke-width="4"/>
-        <path d="M650 427 C673 411 719 408 746 430" stroke="#fff" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>
+        <path d="M639 407 C656 385 693 380 727 391 C761 403 782 435 778 473 C774 515 748 548 712 552 C675 554 641 530 629 497 C618 466 620 429 639 407Z"
+              fill="url(#prostateFill)" stroke="#b87868" stroke-width="4"/>
+        <path d="M650 427 C673 411 719 408 746 430" stroke="#fff4ed" stroke-width="7" fill="none" opacity=".58" stroke-linecap="round"/>
+        <path d="M649 454 C668 439 681 443 692 455 M710 443 C733 437 747 451 751 466 M652 488 C666 502 678 503 690 491 M714 500 C729 510 742 499 751 485"
+              stroke="#b87569" stroke-width="3" fill="none" opacity=".42" stroke-linecap="round"/>
+        <ellipse cx="704" cy="481" rx="10" ry="19" fill="#f7e8df" stroke="#af746b" stroke-width="2" opacity=".9"/>
         <text x="697" y="467" text-anchor="middle" class="anatomy-label">Próstata</text>
         <text x="697" y="487" text-anchor="middle" class="tiny">(corte esquemático)</text>
 
@@ -137,10 +172,21 @@
         <path d="M704 538 C706 564 706 594 706 620 C704 643 674 659 641 667 C579 681 506 694 433 702 C381 708 337 708 294 696" stroke="#76a9bd" stroke-width="23" fill="none" stroke-linecap="round" opacity=".45"/>
         <path d="M704 538 C706 564 706 594 706 620" stroke="#5c91a9" stroke-width="12" fill="none" stroke-linecap="round"/>
         <path d="M706 620 C704 643 674 659 641 667 C579 681 506 694 433 702 C381 708 337 708 294 696" stroke="#86b9c9" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <!-- cuerpos eréctiles / pene -->
-        <path d="M704 626 C664 625 624 636 574 647 C506 662 432 667 367 666 C335 666 311 674 294 690" stroke="#d8e6ed" stroke-width="37" fill="none" stroke-linecap="round"/>
-        <path d="M704 626 C664 625 624 636 574 647 C506 662 432 667 367 666 C335 666 311 674 294 690" stroke="#9dbcca" stroke-width="2" fill="none" stroke-dasharray="4 7"/>
-        <path d="M294 673 C273 670 248 675 231 690 C247 708 274 717 299 707" fill="#e9c5bb" stroke="#bf978f" stroke-width="3"/>
+        <!-- Pene en corte sagital: cuerpos cavernosos, cuerpo esponjoso y glande -->
+        <path d="M704 618 C664 610 623 621 574 632 C511 647 445 653 385 653 C337 653 304 664 278 682
+                 C304 699 339 699 386 691 C458 680 529 674 589 659 C640 647 678 640 704 638Z"
+              fill="url(#penileFill)" stroke="#bd837b" stroke-width="3.2" opacity=".95"/>
+        <path d="M687 622 C639 620 596 636 548 645 C485 659 417 662 353 669"
+              stroke="#b86d68" stroke-width="13" fill="none" stroke-linecap="round" opacity=".55"/>
+        <path d="M687 633 C640 636 595 650 548 660 C478 675 412 679 346 683"
+              stroke="#f7d9d0" stroke-width="18" fill="none" stroke-linecap="round" opacity=".9"/>
+        <path d="M704 626 C664 625 624 636 574 647 C506 662 432 667 367 666 C335 666 311 674 294 690"
+              stroke="#c9857e" stroke-width="23" fill="none" stroke-linecap="round" opacity=".8"/>
+        <path d="M704 626 C664 625 624 636 574 647 C506 662 432 667 367 666 C335 666 311 674 294 690"
+              stroke="#f8ded3" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M294 673 C273 670 248 675 231 690 C247 708 274 717 299 707Z"
+              fill="url(#penileFill)" stroke="#bf897f" stroke-width="3.2"/>
+        <path d="M249 683 Q238 691 249 703" fill="none" stroke="#a96561" stroke-width="3" opacity=".6"/>
         <text x="179" y="643" class="small-label">Glande</text>
         <path d="M220 647 L247 679" class="leader"/>
         <text x="150" y="718" class="small-label">Meato uretral externo</text>
@@ -168,9 +214,17 @@
 
         <!-- testículo y epidídimo -->
         <ellipse cx="275" cy="620" rx="62" ry="85" transform="rotate(-17 275 620)" fill="url(#testisFill)" stroke="#c79c64" stroke-width="4"/>
+        <ellipse cx="275" cy="620" rx="51" ry="73" transform="rotate(-17 275 620)" fill="url(#testisCore)" opacity=".75"/>
+        <path d="M238 585 C253 566 276 563 294 580 C307 592 310 610 296 622 C281 636 262 628 253 646
+                 M244 608 C260 592 279 594 289 607 C299 621 282 643 264 637 C249 632 242 648 253 660
+                 M269 553 C292 565 304 583 298 600 M244 653 C258 669 278 674 293 660"
+              fill="none" stroke="#d0a77f" stroke-width="3" opacity=".55" stroke-linecap="round"/>
         <path d="M250 553 C226 568 220 595 229 625 C235 647 242 664 253 682" stroke="#fff" stroke-width="5" fill="none" opacity=".55"/>
         <path d="M319 549 C344 559 353 579 344 600 C338 615 328 627 326 643 C325 658 336 672 327 687 C317 703 296 698 289 682 C282 666 296 650 305 635 C316 615 310 590 314 573 C315 563 316 555 319 549Z" fill="#d7c6e6" stroke="#9479ae" stroke-width="4"/>
-        <path d="M328 579 C308 586 311 605 327 612 C341 620 332 638 315 644 C301 650 306 668 323 674" fill="none" stroke="#9a80b2" stroke-width="5" stroke-linecap="round"/>
+        <path d="M328 579 C308 586 311 605 327 612 C341 620 332 638 315 644 C301 650 306 668 323 674
+                 M322 588 C337 598 334 609 320 617 C306 625 309 637 323 643 M319 652 C308 662 311 673 323 680"
+              fill="none" stroke="#9a80b2" stroke-width="4" stroke-linecap="round"/>
+        <path d="M344 600 C363 577 370 556 379 533" stroke="#ba8e70" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75"/>
         <text x="154" y="565" class="anatomy-label">Testículo</text>
         <path d="M220 570 L240 588" class="leader"/>
         <text x="117" y="603" class="small-label">Epidídimo</text>
@@ -209,6 +263,20 @@
         <text x="814" y="572" class="small-label">Conducto eyaculador</text>
         <path d="M808 566 L730 535" class="leader"/>
 
+        <!-- Conductos anatómicos representados como tubos con pared y luz -->
+        <path d="M310 641 C333 609 342 575 351 538 C365 501 400 474 440 444 C468 423 482 399 493 365 C535 385 565 391 612 390 C690 389 769 392 820 405 C844 414 857 430 856 450"
+              fill="none" stroke="#a9505d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+        <path d="M310 641 C333 609 342 575 351 538 C365 501 400 474 440 444 C468 423 482 399 493 365 C535 385 565 391 612 390 C690 389 769 392 820 405 C844 414 857 430 856 450"
+              fill="none" stroke="#efb4b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M856 450 C833 480 803 490 772 496 C747 501 731 515 720 538"
+              fill="none" stroke="#a9505d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+        <path d="M856 450 C833 480 803 490 772 496 C747 501 731 515 720 538"
+              fill="none" stroke="#f0b8bc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M720 538 C712 553 706 572 706 591 C706 607 706 628 706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 284 700"
+              fill="none" stroke="#ad6d69" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+        <path d="M720 538 C712 553 706 572 706 591 C706 607 706 628 706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 284 700"
+              fill="none" stroke="#f4d8ce" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        
         <!-- ruta deferente + ejaculador + uretra -->
         <path class="route-base" d="M310 641 C333 609 342 575 351 538 C365 501 400 474 440 444 C468 423 482 399 493 365 C535 385 565 391 612 390 C690 389 769 392 820 405 C844 414 857 430 856 450 C833 480 803 490 772 496 C747 501 731 515 720 538 C712 553 706 572 706 591 C706 607 706 628 706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 284 700 C260 697 235 697 205 700"/>
         <path id="seg1" class="route-seg active" d="M310 641 C333 609 342 575 351 538"/>
@@ -262,17 +330,17 @@
             <path d="M-10 9 L-22 7 M-10 13 L-22 15 M10 9 L22 7 M10 13 L22 15" stroke="#75472d" stroke-width="1.3"/>
           </g>
         </defs>
-        <g class="character-token" transform="scale(0.68)" aria-label="Shrek recorriendo el trayecto">
+        <g class="character-token" transform="scale(0.54)" aria-label="Shrek recorriendo el trayecto">
           <circle cx="0" cy="0" r="24" fill="#fff" stroke="#6f9b46" stroke-width="2"/>
           <use href="#faceShrek"/>
           <animateMotion dur="17s" repeatCount="indefinite" rotate="0"><mpath href="#completeRoute"/></animateMotion>
         </g>
-        <g class="character-token" transform="scale(0.68)" aria-label="Burro recorriendo el trayecto">
+        <g class="character-token" transform="scale(0.54)" aria-label="Burro recorriendo el trayecto">
           <circle cx="0" cy="0" r="24" fill="#fff" stroke="#777f84" stroke-width="2"/>
           <use href="#faceDonkey"/>
           <animateMotion dur="17s" repeatCount="indefinite" begin="-5.67s" rotate="0"><mpath href="#completeRoute"/></animateMotion>
         </g>
-        <g class="character-token" transform="scale(0.68)" aria-label="Gato con Botas recorriendo el trayecto">
+        <g class="character-token" transform="scale(0.54)" aria-label="Gato con Botas recorriendo el trayecto">
           <circle cx="0" cy="0" r="24" fill="#fff" stroke="#d28a39" stroke-width="2"/>
           <use href="#faceCat"/>
           <animateMotion dur="17s" repeatCount="indefinite" begin="-11.33s" rotate="0"><mpath href="#completeRoute"/></animateMotion>
