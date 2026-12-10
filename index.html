@@ -73,7 +73,7 @@
     <div>
       <div class="eyebrow">Anatomía humana · Sistema reproductor masculino</div>
       <h1>Trayecto del conducto deferente<br>y vía de eyaculación</h1>
-      <div class="sub">Vista sagital como en un atlas de anatomía: genitales anteriores, vejiga y próstata centrales, recto posterior y testículo inferior. Shrek, Burro y Gato con Botas recorren juntos y al mismo tiempo el mismo trayecto anatómico.</div>
+      <div class="sub">Vista sagital como en un atlas de anatomía: genitales anteriores, vejiga y próstata centrales, recto posterior y testículo inferior. Shrek, Burro y Gato con Botas siguen la misma línea anatómica en fila: Shrek delante, Burro detrás y Gato con Botas al final.</div>
     </div>
     <div class="tag">ESQUEMA DIDÁCTICO · VISTA MEDIAL</div>
   </header>
@@ -300,18 +300,18 @@
             <path d="M-10 9 L-22 7 M-10 13 L-22 15 M10 9 L22 7 M10 13 L22 15" stroke="#75472d" stroke-width="1.3"/>
           </g>
   </defs>
-  <!-- Los tres personajes avanzan juntos y sincronizados por el mismo trayecto. -->
-  <g class="character-token" transform="translate(-22,-8) scale(0.58)" aria-label="Shrek avanza junto a Burro y Gato con Botas">
+  <!-- Los tres personajes siguen la misma línea en fila, con un pequeño desfase entre ellos. -->
+  <g class="character-token" transform="scale(0.58)" aria-label="Shrek va primero siguiendo la línea anatómica">
     <circle cx="0" cy="0" r="24" fill="#fff" stroke="#6f9b46" stroke-width="2"/><use href="#faceShrek"/>
     <animateMotion dur="19s" begin="0s" repeatCount="indefinite" calcMode="paced"><mpath href="#completeRoute"/></animateMotion>
   </g>
-  <g class="character-token" transform="translate(0,0) scale(0.58)" aria-label="Burro avanza junto a Shrek y Gato con Botas">
+  <g class="character-token" transform="scale(0.58)" aria-label="Burro sigue detrás de Shrek por la misma línea">
     <circle cx="0" cy="0" r="24" fill="#fff" stroke="#777f84" stroke-width="2"/><use href="#faceDonkey"/>
-    <animateMotion dur="19s" begin="0s" repeatCount="indefinite" calcMode="paced"><mpath href="#completeRoute"/></animateMotion>
+    <animateMotion dur="19s" begin="-0.42s" repeatCount="indefinite" calcMode="paced"><mpath href="#completeRoute"/></animateMotion>
   </g>
-  <g class="character-token" transform="translate(22,8) scale(0.58)" aria-label="Gato con Botas avanza junto a Shrek y Burro">
+  <g class="character-token" transform="scale(0.58)" aria-label="Gato con Botas sigue detrás de Burro por la misma línea">
     <circle cx="0" cy="0" r="24" fill="#fff" stroke="#d28a39" stroke-width="2"/><use href="#faceCat"/>
-    <animateMotion dur="19s" begin="0s" repeatCount="indefinite" calcMode="paced"><mpath href="#completeRoute"/></animateMotion>
+    <animateMotion dur="19s" begin="-0.84s" repeatCount="indefinite" calcMode="paced"><mpath href="#completeRoute"/></animateMotion>
   </g>
 
   <!-- Marcadores de las ocho etapas -->
@@ -334,7 +334,7 @@
         <span class="key"><i class="swatch blue"></i> Vías urinarias / vejiga</span>
         <span class="key"><i class="swatch purple"></i> Vesícula seminal</span>
         <span class="key"><i class="swatch gold"></i> Testículo</span>
-        <span class="key">🟢 Shrek · 🫏 Burro · 🐱 Gato con Botas: recorrido sincronizado</span>
+        <span class="key">🟢 Shrek → 🫏 Burro → 🐱 Gato con Botas: en fila sobre la misma línea</span>
       </div>
     </section>
 
