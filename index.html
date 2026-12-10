@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trayecto del conducto deferente y vía de eyaculación</title>
+<style>
+  :root{
+    --ink:#243447; --muted:#66788a; --paper:#f4f7fa; --panel:#ffffff;
+    --line:#dce5ed; --route:#c94f5d; --route-dark:#9f3545;
+    --blue:#8bb8d5; --blue-fill:#e5f1f8; --purple:#9479ae; --purple-fill:#eee8f5;
+    --gold:#c78b45; --gold-fill:#f5e8d5; --green:#6b9c91;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(135deg,#edf2f6,#f8fafc 55%,#eaf0f5);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:30px 26px 24px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin:0 0 20px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#74869a;margin-bottom:8px}
+  h1{font-size:clamp(25px,3vw,38px);line-height:1.12;margin:0 0 9px;letter-spacing:-.03em}
+  .sub{font-size:15px;color:var(--muted);max-width:850px;line-height:1.55}
+  .tag{border:1px solid #d8e1e9;background:#fff;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700;color:#52677b;white-space:nowrap}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:stretch}
+  .stage,.side{background:rgba(255,255,255,.92);border:1px solid #dce5ed;border-radius:20px;box-shadow:0 14px 38px rgba(39,61,82,.07);overflow:hidden}
+  .stage-top{padding:15px 18px;border-bottom:1px solid #e6edf2;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .stage-top strong{font-size:14px;letter-spacing:.02em}
+  .orientation{font-size:11px;letter-spacing:.1em;font-weight:800;color:#7a8b9a}
+  svg{display:block;width:100%;height:auto;background:linear-gradient(180deg,#fbfdfe,#f4f8fb)}
+  .side{padding:19px 18px;display:flex;flex-direction:column}
+  .side h2{font-size:16px;margin:0 0 6px}
+  .side .intro{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+  .steps{display:flex;flex-direction:column;gap:7px;}
+  .step{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;width:100%;text-align:left;padding:9px 10px;background:#f7f9fb;border:1px solid #e7edf2;border-radius:12px;color:var(--ink);cursor:pointer;transition:.2s}
+  .step:hover{border-color:#d1dce6;background:#f2f6f9}
+  .step.active{border-color:#d98a94;background:#fff4f5;box-shadow:inset 3px 0 0 var(--route)}
+  .num{width:27px;height:27px;border-radius:50%;background:#e8eef3;display:grid;place-items:center;font-size:12px;font-weight:800;color:#596d80}
+  .step.active .num{background:var(--route);color:white}
+  .step b{font-size:12px;display:block;margin:1px 0 3px}
+  .step small{font-size:11px;line-height:1.4;color:#6b7e90;display:block}
+  .controls{display:flex;gap:7px;margin-top:auto;padding-top:16px}
+  button.ctrl{border:1px solid #d7e0e8;background:#fff;border-radius:10px;padding:10px 12px;color:#30465a;font-size:12px;font-weight:700;cursor:pointer;flex:1}
+  button.ctrl.primary{background:#243b50;border-color:#243b50;color:#fff}
+  button.ctrl:hover{filter:brightness(.97)}
+  .legend{display:flex;flex-wrap:wrap;gap:13px;padding:12px 18px 15px;border-top:1px solid #e6edf2;font-size:11px;color:#607486}
+  .key{display:flex;gap:6px;align-items:center}.swatch{width:17px;height:7px;border-radius:9px;background:var(--route)}.swatch.blue{background:var(--blue)}.swatch.purple{background:var(--purple)}.swatch.gold{background:var(--gold)}
+  .note{margin:17px 3px 0;font-size:12px;color:#627588;line-height:1.55}
+  .note b{color:#394e61}
+  .footer{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:15px;color:#7a8b99;font-size:11px}
+  .footer a{color:#657c90;text-decoration:none}
+  /* SVG styling */
+  .anatomy-label{font-size:16px;font-weight:650;fill:#42586b}
+  .small-label{font-size:13px;font-weight:600;fill:#64798b}
+  .leader{stroke:#9aaaba;stroke-width:1.6;fill:none}
+  .soft-outline{stroke:#93a7b7;stroke-width:2;fill:none;opacity:.62}
+  .route-base{fill:none;stroke:var(--route);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.19}
+  .route-seg{fill:none;stroke:var(--route);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.25;transition:opacity .25s,stroke-width .25s}
+  .route-seg.active{opacity:1;stroke-width:11;filter:drop-shadow(0 2px 3px rgba(201,79,93,.2))}
+  .route-thin{fill:none;stroke:var(--route);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.3}
+  .route-thin.active{opacity:1;stroke-width:7}
+  .stage-dot circle{fill:#fff;stroke:#cbd6df;stroke-width:2}.stage-dot text{font-size:13px;font-weight:800;fill:#65798b;text-anchor:middle;dominant-baseline:middle}
+  .stage-dot.active circle{fill:var(--route);stroke:#fff;stroke-width:3}.stage-dot.active text{fill:#fff}
+  .character-token{filter:drop-shadow(0 2px 3px rgba(28,45,60,.25))}
+  .character-caption{font-size:10px;font-weight:800;fill:#31465a;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+  .label-pill{fill:#fff;stroke:#dfe7ed;stroke-width:1}
+  .tiny{font-size:11px;fill:#718394;font-weight:650;letter-spacing:.04em}
+  @media(max-width:1050px){.layout{grid-template-columns:1fr}.side{min-height:auto}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.controls{margin-top:12px}}
+  @media(max-width:620px){.wrap{padding:18px 12px}.tag{display:none}.steps{grid-template-columns:1fr}.stage-top{align-items:flex-start;flex-direction:column}.footer{flex-direction:column;align-items:flex-start}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Anatomía humana · Sistema reproductor masculino</div>
+      <h1>Trayecto del conducto deferente<br>y vía de eyaculación</h1>
+      <div class="sub">Recorrido desde la cola del epidídimo hasta el meato uretral externo. Shrek, Burro y Gato con Botas acompañan el trayecto como marcadores visuales de cada etapa anatómica.</div>
+    </div>
+    <div class="tag">ESQUEMA DIDÁCTICO · VISTA MEDIAL</div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Animación anatómica">
+      <div class="stage-top"><strong>Vista sagital esquemática del aparato reproductor masculino</strong><span class="orientation">ANTERIOR ← &nbsp; · &nbsp; → POSTERIOR</span></div>
+      <svg id="anatomy" viewBox="0 0 1120 790" role="img" aria-labelledby="svgTitle svgDesc">
+        <title id="svgTitle">Recorrido del conducto deferente y vía de eyaculación</title>
+        <desc id="svgDesc">Diagrama lateral simplificado con testículo, epidídimo, cordón espermático, conducto inguinal, vejiga, vesícula seminal, ampolla deferencial, conducto eyaculador, próstata y uretra hasta el exterior.</desc>
+        <defs>
+          <linearGradient id="bgGlow" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbfdfe"/><stop offset="1" stop-color="#eef4f8"/></linearGradient>
+          <linearGradient id="bladderFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dcecf6"/><stop offset="1" stop-color="#b8d3e5"/></linearGradient>
+          <linearGradient id="testisFill" x1="0" x2="1"><stop offset="0" stop-color="#f6e8d0"/><stop offset="1" stop-color="#e8c99d"/></linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+          <path id="completeRoute" d="M 310,641 C 333,609 342,575 351,538 C 365,501 400,474 440,444 C 468,423 482,399 493,365 C 535,385 565,391 612,390 C 690,389 769,392 820,405 C 844,414 857,430 856,450 C 833,480 803,490 772,496 C 747,501 731,515 720,538 C 712,553 706,572 706,591 C 706,607 706,628 706,644 C 704,661 680,672 648,677 C 612,682 580,685 545,690 C 492,697 434,706 385,709 C 354,711 332,709 306,700"/>
+        </defs>
+        <rect width="1120" height="790" fill="url(#bgGlow)"/>
+        <path d="M80 95 H1040" stroke="#e2eaf0" stroke-width="1" stroke-dasharray="4 8"/>
+        <text x="86" y="75" class="tiny">REGIÓN PÉLVICA</text>
+        <text x="85" y="760" class="tiny">REGIÓN ESCROTAL Y GENITAL EXTERNA</text>
+
+        <!-- contorno pélvico / pared abdominal simplificada -->
+        <path d="M412 150 C370 205 374 280 395 337 C410 376 421 425 429 470" class="soft-outline" stroke-dasharray="6 7"/>
+        <path d="M445 155 C425 212 432 268 452 316" stroke="#b8c7d2" stroke-width="15" opacity=".18" fill="none" stroke-linecap="round"/>
+        <path d="M410 453 C388 501 380 551 380 608" stroke="#9ab0bf" stroke-width="17" opacity=".13" fill="none" stroke-linecap="round"/>
+        <path d="M390 405 C426 388 465 384 508 391" stroke="#b6c4cf" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+
+        <!-- recto posterior -->
+        <path d="M1010 235 C1037 286 1033 354 1025 416 C1018 484 1028 554 1004 623 C994 652 979 674 957 691" fill="#f0e4e2" stroke="#c9b2ad" stroke-width="3" opacity=".8"/>
+        <path d="M1018 257 C1031 327 1013 387 1016 445 C1017 511 1005 589 983 645" stroke="#d3aaa3" stroke-width="9" fill="none" opacity=".38" stroke-linecap="round"/>
+        <text x="1039" y="469" class="small-label" transform="rotate(90 1039 469)">Recto (referencia posterior)</text>
+
+        <!-- vejiga -->
+        <path d="M615 174 C645 145 714 143 771 165 C822 184 844 220 837 266 C831 313 796 348 740 355 C675 362 617 336 595 294 C576 257 585 207 615 174Z" fill="url(#bladderFill)" stroke="#7faac5" stroke-width="4"/>
+        <path d="M628 194 C661 171 714 171 760 188" stroke="#fff" stroke-width="8" fill="none" opacity=".55" stroke-linecap="round"/>
+        <path d="M690 355 C691 374 694 390 695 405" stroke="#7faac5" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <text x="701" y="241" text-anchor="middle" class="anatomy-label">Vejiga urinaria</text>
+        <path d="M840 207 C871 191 882 173 893 151" stroke="#8bb8d5" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M839 207 C871 191 882 173 893 151" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+        <text x="908" y="145" class="small-label">Uréter</text>
+        <path d="M898 151 L885 177" class="leader"/>
+
+        <!-- vesícula seminal y conducto -->
+        <path d="M880 336 C906 320 926 335 918 353 C940 358 943 378 923 389 C942 403 927 421 904 416 C902 439 880 443 871 421 C851 429 837 410 853 394 C834 379 845 357 864 358 C858 344 867 337 880 336Z" fill="var(--purple-fill)" stroke="#967eae" stroke-width="3"/>
+        <path d="M876 351 C892 363 885 375 905 384 M862 382 C884 385 881 404 899 411" stroke="#b2a0c5" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="925" y="340" class="small-label">Vesícula seminal</text>
+        <path d="M921 345 L910 356" class="leader"/>
+        <path d="M886 420 C862 438 835 461 804 479" fill="none" stroke="#967eae" stroke-width="5" stroke-linecap="round"/>
+        <text x="941" y="436" class="tiny">Conducto de la</text><text x="941" y="451" class="tiny">vesícula seminal</text>
+        <path d="M937 440 L886 429" class="leader"/>
+
+        <!-- próstata -->
+        <path d="M639 407 C656 385 693 380 727 391 C761 403 782 435 778 473 C774 515 748 548 712 552 C675 554 641 530 629 497 C618 466 620 429 639 407Z" fill="#f3dfd1" stroke="#c78b72" stroke-width="4"/>
+        <path d="M650 427 C673 411 719 408 746 430" stroke="#fff" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>
+        <text x="697" y="467" text-anchor="middle" class="anatomy-label">Próstata</text>
+        <text x="697" y="487" text-anchor="middle" class="tiny">(corte esquemático)</text>
+
+        <!-- uretra general base y tramos -->
+        <path d="M704 538 C706 564 706 594 706 620 C704 643 674 659 641 667 C579 681 506 694 433 702 C381 708 337 708 294 696" stroke="#76a9bd" stroke-width="23" fill="none" stroke-linecap="round" opacity=".45"/>
+        <path d="M704 538 C706 564 706 594 706 620" stroke="#5c91a9" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M706 620 C704 643 674 659 641 667 C579 681 506 694 433 702 C381 708 337 708 294 696" stroke="#86b9c9" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <!-- cuerpos eréctiles / pene -->
+        <path d="M704 626 C664 625 624 636 574 647 C506 662 432 667 367 666 C335 666 311 674 294 690" stroke="#d8e6ed" stroke-width="37" fill="none" stroke-linecap="round"/>
+        <path d="M704 626 C664 625 624 636 574 647 C506 662 432 667 367 666 C335 666 311 674 294 690" stroke="#9dbcca" stroke-width="2" fill="none" stroke-dasharray="4 7"/>
+        <path d="M294 673 C273 670 248 675 231 690 C247 708 274 717 299 707" fill="#e9c5bb" stroke="#bf978f" stroke-width="3"/>
+        <text x="179" y="643" class="small-label">Glande</text>
+        <path d="M220 647 L247 679" class="leader"/>
+        <text x="150" y="718" class="small-label">Meato uretral externo</text>
+        <path d="M265 716 L284 700" class="leader"/>
+
+        <!-- vejiga cuello y uretra -->
+        <path d="M704 348 C705 371 702 390 697 409" stroke="#8bb8d5" stroke-width="15" fill="none" stroke-linecap="round" opacity=".65"/>
+        <text x="791" y="565" class="small-label">Uretra prostática</text>
+        <path d="M786 559 L715 558" class="leader"/>
+        <text x="811" y="612" class="small-label">Uretra membranosa</text>
+        <path d="M805 606 L714 607" class="leader"/>
+        <text x="456" y="742" class="small-label">Uretra esponjosa (peniana)</text>
+        <path d="M550 727 L550 687" class="leader"/>
+        <text x="735" y="590" class="tiny">Colículo seminal:</text><text x="735" y="605" class="tiny">desembocadura de los</text><text x="735" y="620" class="tiny">conductos eyaculadores</text>
+        <path d="M731 593 L710 579" class="leader"/>
+
+        <!-- testículo y epidídimo -->
+        <ellipse cx="275" cy="620" rx="62" ry="85" transform="rotate(-17 275 620)" fill="url(#testisFill)" stroke="#c79c64" stroke-width="4"/>
+        <path d="M250 553 C226 568 220 595 229 625 C235 647 242 664 253 682" stroke="#fff" stroke-width="5" fill="none" opacity=".55"/>
+        <path d="M319 549 C344 559 353 579 344 600 C338 615 328 627 326 643 C325 658 336 672 327 687 C317 703 296 698 289 682 C282 666 296 650 305 635 C316 615 310 590 314 573 C315 563 316 555 319 549Z" fill="#d7c6e6" stroke="#9479ae" stroke-width="4"/>
+        <path d="M328 579 C308 586 311 605 327 612 C341 620 332 638 315 644 C301 650 306 668 323 674" fill="none" stroke="#9a80b2" stroke-width="5" stroke-linecap="round"/>
+        <text x="154" y="565" class="anatomy-label">Testículo</text>
+        <path d="M220 570 L240 588" class="leader"/>
+        <text x="117" y="603" class="small-label">Epidídimo</text>
+        <path d="M207 606 L307 620" class="leader"/>
+        <text x="105" y="626" class="tiny">Cabeza · cuerpo · cola</text>
+        <text x="111" y="668" class="small-label">Cola del epidídimo</text>
+        <path d="M232 663 L310 680" class="leader"/>
+        <path d="M191 720 C223 744 302 753 357 716" stroke="#d8c6ad" stroke-width="3" fill="none"/>
+        <text x="160" y="754" class="tiny">Escroto</text>
+
+        <!-- cordón espermático (cubierta esquemática) -->
+        <path d="M342 574 C370 530 398 491 438 448 C465 418 473 386 490 352" stroke="#b7c9d4" stroke-width="31" fill="none" opacity=".45" stroke-linecap="round"/>
+        <path d="M342 574 C370 530 398 491 438 448 C465 418 473 386 490 352" stroke="#8ca5b6" stroke-width="2" fill="none" stroke-dasharray="6 7" stroke-linecap="round" opacity=".9"/>
+        <text x="374" y="536" class="small-label">Cordón espermático</text>
+        <path d="M399 530 L416 493" class="leader"/>
+
+        <!-- conducto inguinal -->
+        <path d="M416 476 C446 447 463 422 477 388" stroke="#657f92" stroke-width="50" opacity=".12" fill="none" stroke-linecap="round"/>
+        <path d="M415 476 C446 447 463 422 477 388" stroke="#91a5b4" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+        <rect x="425" y="398" width="140" height="35" rx="17" transform="rotate(-48 425 398)" class="label-pill" opacity=".94"/>
+        <text x="420" y="399" class="small-label" transform="rotate(-48 420 399)">Conducto inguinal</text>
+
+        <!-- uréter en cruce sobre deferente -->
+        <path d="M881 176 C870 225 857 270 838 318 C824 353 809 382 785 402" fill="none" stroke="#7eabc5" stroke-width="8" stroke-linecap="round"/>
+        <path d="M881 176 C870 225 857 270 838 318 C824 353 809 382 785 402" fill="none" stroke="#eaf4f9" stroke-width="2" stroke-linecap="round"/>
+        <text x="921" y="277" class="tiny">Cruce del deferente</text><text x="921" y="292" class="tiny">sobre el uréter</text>
+        <path d="M917 289 L839 321" class="leader"/>
+
+        <!-- ampolla y unión con conducto seminal -->
+        <path d="M856 450 C838 465 813 478 788 487 C769 494 754 503 745 520" fill="none" stroke="#c94f5d" stroke-width="13" stroke-linecap="round" opacity=".2"/>
+        <ellipse cx="798" cy="486" rx="29" ry="13" transform="rotate(-27 798 486)" fill="#f4d7da" stroke="#c94f5d" stroke-width="3" opacity=".9"/>
+        <text x="858" y="493" class="small-label">Ampolla deferencial</text>
+        <path d="M852 489 L821 484" class="leader"/>
+        <text x="872" y="526" class="tiny">Unión con el conducto</text><text x="872" y="541" class="tiny">de la vesícula seminal</text>
+        <path d="M868 525 L816 505" class="leader"/>
+        <text x="814" y="572" class="small-label">Conducto eyaculador</text>
+        <path d="M808 566 L730 535" class="leader"/>
+
+        <!-- ruta deferente + ejaculador + uretra -->
+        <path class="route-base" d="M310 641 C333 609 342 575 351 538 C365 501 400 474 440 444 C468 423 482 399 493 365 C535 385 565 391 612 390 C690 389 769 392 820 405 C844 414 857 430 856 450 C833 480 803 490 772 496 C747 501 731 515 720 538 C712 553 706 572 706 591 C706 607 706 628 706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 306 700"/>
+        <path id="seg1" class="route-seg active" d="M310 641 C333 609 342 575 351 538"/>
+        <path id="seg2" class="route-seg" d="M351 538 C365 501 400 474 440 444 C468 423 482 399 493 365"/>
+        <path id="seg3" class="route-seg" d="M493 365 C535 385 565 391 612 390 C690 389 769 392 820 405 C844 414 857 430 856 450"/>
+        <path id="seg4" class="route-seg" d="M856 450 C833 480 803 490 772 496"/>
+        <path id="seg5" class="route-seg" d="M772 496 C747 501 731 515 720 538"/>
+        <path id="seg6" class="route-seg" d="M720 538 C712 553 706 572 706 591 C706 607 706 628 706 644"/>
+        <path id="seg7" class="route-seg" d="M706 644 C704 661 680 672 648 677 C612 682 580 685 545 690 C492 697 434 706 385 709 C354 711 332 709 306 700"/>
+        <!-- Caritas-guía animadas: recorren la vía como marcadores didácticos -->
+        <defs>
+          <!-- Shrek: ogro verde, orejas tubulares y rostro redondeado -->
+          <g id="faceShrek">
+            <path d="M-16 -8 Q-27 -18 -31 -9 Q-31 1 -17 3Z" fill="#79a94b" stroke="#466d35" stroke-width="2"/>
+            <path d="M16 -8 Q27 -18 31 -9 Q31 1 17 3Z" fill="#79a94b" stroke="#466d35" stroke-width="2"/>
+            <ellipse cx="-26" cy="-8" rx="5" ry="3" fill="#d6df9c"/><ellipse cx="26" cy="-8" rx="5" ry="3" fill="#d6df9c"/>
+            <ellipse cx="0" cy="1" rx="20" ry="23" fill="#91bd58" stroke="#466d35" stroke-width="2"/>
+            <ellipse cx="-8" cy="-4" rx="5" ry="6" fill="#fff"/><ellipse cx="8" cy="-4" rx="5" ry="6" fill="#fff"/>
+            <circle cx="-7" cy="-3" r="2.4" fill="#263b27"/><circle cx="9" cy="-3" r="2.4" fill="#263b27"/>
+            <path d="M-14 -12 Q-8 -16 -3 -12 M3 -12 Q9 -16 14 -12" fill="none" stroke="#496b31" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="0" cy="8" rx="8" ry="6" fill="#a8ca70"/>
+            <path d="M-9 14 Q0 23 10 13" fill="none" stroke="#3d542d" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- Burro: rostro gris, orejas largas y hocico claro -->
+          <g id="faceDonkey">
+            <path d="M-13 -13 Q-22 -39 -15 -40 Q-6 -37 -7 -12Z" fill="#8c8f91" stroke="#505b60" stroke-width="2"/>
+            <path d="M8 -13 Q9 -39 18 -40 Q24 -35 14 -10Z" fill="#8c8f91" stroke="#505b60" stroke-width="2"/>
+            <path d="M-15 -25 L-13 -16 M16 -25 L14 -15" stroke="#d5a4a1" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="0" cy="1" rx="21" ry="24" fill="#9da1a3" stroke="#505b60" stroke-width="2"/>
+            <ellipse cx="-8" cy="-5" rx="5" ry="6" fill="#fff"/><ellipse cx="8" cy="-5" rx="5" ry="6" fill="#fff"/>
+            <circle cx="-7" cy="-4" r="2.5" fill="#263238"/><circle cx="9" cy="-4" r="2.5" fill="#263238"/>
+            <path d="M-14 -13 Q-8 -17 -3 -13 M3 -13 Q9 -17 14 -13" fill="none" stroke="#505b60" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="0" cy="12" rx="13" ry="10" fill="#e3d9cf" stroke="#6d7071" stroke-width="1.5"/>
+            <ellipse cx="-5" cy="11" rx="2" ry="2.5" fill="#4c5357"/><ellipse cx="5" cy="11" rx="2" ry="2.5" fill="#4c5357"/>
+            <path d="M-5 20 Q0 24 5 20" fill="none" stroke="#55585b" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <!-- Gato con Botas: gato naranja con sombrero y pluma -->
+          <g id="faceCat">
+            <path d="M-19 -6 L-20 -31 Q-18 -36 -5 -18Z" fill="#e99b3f" stroke="#995522" stroke-width="2"/>
+            <path d="M19 -6 L20 -31 Q18 -36 5 -18Z" fill="#e99b3f" stroke="#995522" stroke-width="2"/>
+            <path d="M-16 -26 Q-11 -40 2 -37 Q16 -37 18 -25 Q2 -17 -16 -26Z" fill="#b9823d" stroke="#704b2d" stroke-width="2"/>
+            <path d="M10 -35 Q23 -47 25 -34 Q22 -25 17 -24" fill="#e6e1d7" stroke="#9b8d78" stroke-width="1.5"/>
+            <path d="M-20 -24 Q0 -17 22 -24" fill="none" stroke="#704b2d" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="0" cy="3" rx="21" ry="23" fill="#f0a34b" stroke="#995522" stroke-width="2"/>
+            <path d="M-13 -5 Q-7 -11 -2 -5 M2 -5 Q8 -11 13 -5" fill="none" stroke="#603d28" stroke-width="2.3"/>
+            <ellipse cx="-8" cy="-3" rx="4.5" ry="6" fill="#fff"/><ellipse cx="8" cy="-3" rx="4.5" ry="6" fill="#fff"/>
+            <ellipse cx="-7" cy="-2" rx="2" ry="3.5" fill="#4b6d42"/><ellipse cx="9" cy="-2" rx="2" ry="3.5" fill="#4b6d42"/>
+            <path d="M-3 8 Q0 5 3 8 Q0 12 -3 8Z" fill="#70402d"/>
+            <path d="M0 11 Q-7 18 -13 13 M0 11 Q7 18 13 13" fill="none" stroke="#75472d" stroke-width="1.8"/>
+            <path d="M-10 9 L-22 7 M-10 13 L-22 15 M10 9 L22 7 M10 13 L22 15" stroke="#75472d" stroke-width="1.3"/>
+          </g>
+        </defs>
+        <g class="character-token" transform="scale(0.68)" aria-label="Shrek recorriendo el trayecto">
+          <circle cx="0" cy="0" r="24" fill="#fff" stroke="#6f9b46" stroke-width="2"/>
+          <use href="#faceShrek"/>
+          <animateMotion dur="17s" repeatCount="indefinite" rotate="0"><mpath href="#completeRoute"/></animateMotion>
+        </g>
+        <g class="character-token" transform="scale(0.68)" aria-label="Burro recorriendo el trayecto">
+          <circle cx="0" cy="0" r="24" fill="#fff" stroke="#777f84" stroke-width="2"/>
+          <use href="#faceDonkey"/>
+          <animateMotion dur="17s" repeatCount="indefinite" begin="-5.67s" rotate="0"><mpath href="#completeRoute"/></animateMotion>
+        </g>
+        <g class="character-token" transform="scale(0.68)" aria-label="Gato con Botas recorriendo el trayecto">
+          <circle cx="0" cy="0" r="24" fill="#fff" stroke="#d28a39" stroke-width="2"/>
+          <use href="#faceCat"/>
+          <animateMotion dur="17s" repeatCount="indefinite" begin="-11.33s" rotate="0"><mpath href="#completeRoute"/></animateMotion>
+        </g>
+
+        <!-- numbered points -->
+        <g id="marker1" class="stage-dot active"><circle cx="316" cy="635" r="15"/><text x="316" y="635">1</text></g>
+        <g id="marker2" class="stage-dot"><circle cx="425" cy="457" r="15"/><text x="425" y="457">2</text></g>
+        <g id="marker3" class="stage-dot"><circle cx="619" cy="390" r="15"/><text x="619" y="390">3</text></g>
+        <g id="marker4" class="stage-dot"><circle cx="796" cy="487" r="15"/><text x="796" y="487">4</text></g>
+        <g id="marker5" class="stage-dot"><circle cx="744" cy="515" r="15"/><text x="744" y="515">5</text></g>
+        <g id="marker6" class="stage-dot"><circle cx="706" cy="590" r="15"/><text x="706" y="590">6</text></g>
+        <g id="marker7" class="stage-dot"><circle cx="431" cy="704" r="15"/><text x="431" y="704">7</text></g>
+
+        <!-- aclaración: esquema bilateral -->
+        <rect x="825" y="670" width="258" height="72" rx="12" fill="#ffffff" stroke="#dce5ed"/>
+        <text x="842" y="695" class="tiny">NOTA ANATÓMICA</text>
+        <text x="842" y="715" class="small-label">El trayecto es bilateral:</text>
+        <text x="842" y="732" class="small-label">se muestra un lado en vista medial.</text>
+      </svg>
+      <div class="legend">
+        <span class="key"><i class="swatch"></i> Conducto deferente y vía seminal</span>
+        <span class="key"><i class="swatch blue"></i> Vías urinarias / vejiga</span>
+        <span class="key"><i class="swatch purple"></i> Vesícula seminal</span>
+        <span class="key"><i class="swatch gold"></i> Testículo</span>
+        <span class="key">🟢 Shrek · 🫏 Burro · 🐱 Gato con Botas: marcadores animados</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <h2 id="stepTitle">1. Cola del epidídimo</h2>
+      <p class="intro" id="stepText">El conducto deferente comienza como continuación de la cola del epidídimo, donde se encuentran espermatozoides maduros.</p>
+      <div class="steps" id="steps">
+        <button class="step active" data-step="0"><span class="num">1</span><span><b>Cola del epidídimo</b><small>Continuidad anatómica con el conducto deferente.</small></span></button>
+        <button class="step" data-step="1"><span class="num">2</span><span><b>Cordón espermático y conducto inguinal</b><small>Asciende en el cordón y atraviesa el conducto inguinal.</small></span></button>
+        <button class="step" data-step="2"><span class="num">3</span><span><b>Trayecto pélvico</b><small>Entra en la pelvis y avanza por la pared lateral; cruza superior al uréter.</small></span></button>
+        <button class="step" data-step="3"><span class="num">4</span><span><b>Ampolla deferencial</b><small>Porción terminal dilatada, situada posterior a la vejiga.</small></span></button>
+        <button class="step" data-step="4"><span class="num">5</span><span><b>Conducto eyaculador</b><small>Se forma al unirse la ampolla con el conducto de la vesícula seminal.</small></span></button>
+        <button class="step" data-step="5"><span class="num">6</span><span><b>Próstata y uretra prostática</b><small>El conducto eyaculador atraviesa la próstata y desemboca en la uretra prostática.</small></span></button>
+        <button class="step" data-step="6"><span class="num">7</span><span><b>Uretra y exterior</b><small>El semen continúa por la uretra membranosa y esponjosa hasta el meato uretral externo.</small></span></button>
+      </div>
+      <div class="controls">
+        <button class="ctrl" id="prev" title="Etapa anterior">← Anterior</button>
+        <button class="ctrl primary" id="play">Ⅱ Pausar</button>
+        <button class="ctrl" id="next" title="Etapa siguiente">Siguiente →</button>
+      </div>
+      <p class="note"><b>Clave:</b> las caritas son guías visuales que recorren la vía, no representan células ni estructuras anatómicas. Durante la eyaculación, contracciones peristálticas del músculo liso del deferente impulsan los espermatozoides. Las secreciones de las vesículas seminales se incorporan al formarse el conducto eyaculador; las secreciones prostáticas se añaden a la uretra.</p>
+    </aside>
+  </main>
+  <div class="footer"><span>Esquema educativo simplificado; las proporciones y relaciones espaciales no están a escala.</span><span>Uso académico · Anatomía macroscópica</span></div>
+</div>
+<script>
+(() => {
+  const data = [
+    {title:'1. Cola del epidídimo', text:'El conducto deferente comienza como continuación de la cola del epidídimo. Los espermatozoides que han madurado y se almacenan en el epidídimo entran aquí al iniciarse la emisión.'},
+    {title:'2. Cordón espermático y conducto inguinal', text:'El deferente asciende desde el escroto dentro del cordón espermático y atraviesa el conducto inguinal para ingresar a la cavidad abdominopélvica.'},
+    {title:'3. Trayecto pélvico', text:'Tras entrar en la pelvis, recorre la pared lateral pélvica, se dirige hacia la cara posterior de la vejiga y cruza superior al uréter (el deferente pasa por encima del uréter).'},
+    {title:'4. Ampolla deferencial', text:'En su segmento terminal, posterior a la vejiga, el conducto se ensancha y forma la ampolla del conducto deferente.'},
+    {title:'5. Formación del conducto eyaculador', text:'La ampolla deferencial se une al conducto de la vesícula seminal. La unión de ambos forma el conducto eyaculador; la vesícula seminal aporta parte del líquido seminal.'},
+    {title:'6. Próstata y uretra prostática', text:'El conducto eyaculador atraviesa el parénquima prostático y se abre en la uretra prostática, a nivel del colículo seminal.'},
+    {title:'7. Uretra y exterior', text:'Desde la uretra prostática, el semen pasa por la uretra membranosa y luego por la uretra esponjosa (peniana), hasta salir por el meato uretral externo.'}
+  ];
+  const svg = document.getElementById('anatomy');
+  const stepButtons = [...document.querySelectorAll('.step')];
+  const segments = [...Array(7)].map((_,i)=>document.getElementById('seg'+(i+1)));
+  const markers = [...Array(7)].map((_,i)=>document.getElementById('marker'+(i+1)));
+  const title = document.getElementById('stepTitle');
+  const text = document.getElementById('stepText');
+  const playButton = document.getElementById('play');
+  let current = 0, playing = true, timer;
+  function show(i){
+    current = (i + data.length) % data.length;
+    title.textContent = data[current].title;
+    text.textContent = data[current].text;
+    stepButtons.forEach((b,j)=>b.classList.toggle('active',j===current));
+    segments.forEach((s,j)=>s.classList.toggle('active',j===current));
+    markers.forEach((m,j)=>m.classList.toggle('active',j===current));
+  }
+  function pause(){ playing=false; clearInterval(timer); svg.pauseAnimations(); playButton.textContent='▶ Reproducir'; }
+  function play(){ playing=true; svg.unpauseAnimations(); playButton.textContent='Ⅱ Pausar'; clearInterval(timer); timer=setInterval(()=>show(current+1),3600); }
+  stepButtons.forEach(b=>b.addEventListener('click',()=>{pause();show(Number(b.dataset.step));}));
+  document.getElementById('prev').addEventListener('click',()=>{pause();show(current-1);});
+  document.getElementById('next').addEventListener('click',()=>{pause();show(current+1);});
+  playButton.addEventListener('click',()=>playing?pause():play());
+  show(0); play();
+})();
+</script>
+</body>
+</html>
